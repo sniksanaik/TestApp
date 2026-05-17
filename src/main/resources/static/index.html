@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hospital Management System</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">🏥 HMS - Hospital Management</div>
+  <ul class="nav-links">
+    <li><a href="index.html" id="nav-home" class="active">Home</a></li>
+    <li><a href="patients.html" id="nav-patients">Patients</a></li>
+    <li><a href="appointments.html" id="nav-appointments">Appointments</a></li>
+    <li><a href="doctors.html" id="nav-doctors">Doctors</a></li>
+    <li><a href="elements.html" id="nav-elements">UI Elements</a></li>
+  </ul>
+  <div class="nav-user">
+    <span id="logged-in-user">Admin</span>
+    <button id="logout-btn" onclick="handleLogout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="dashboard-grid">
+
+    <div class="stat-card" id="stat-patients">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <h3 id="total-patients">0</h3>
+        <p>Total Patients</p>
+      </div>
+    </div>
+
+    <div class="stat-card" id="stat-appointments">
+      <div class="stat-icon">📅</div>
+      <div class="stat-info">
+        <h3 id="total-appointments">0</h3>
+        <p>Appointments Today</p>
+      </div>
+    </div>
+
+    <div class="stat-card" id="stat-doctors">
+      <div class="stat-icon">👨‍⚕️</div>
+      <div class="stat-info">
+        <h3>12</h3>
+        <p>Active Doctors</p>
+      </div>
+    </div>
+
+    <div class="stat-card" id="stat-emergency">
+      <div class="stat-icon">🚨</div>
+      <div class="stat-info">
+        <h3 id="total-emergency">0</h3>
+        <p>Emergency Cases</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Alert Banner -->
+  <div id="alert-banner" class="alert-banner" style="display:none;"></div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="action-buttons">
+      <button class="btn btn-primary" id="btn-new-patient" onclick="window.location='patients.html'">+ New Patient</button>
+      <button class="btn btn-success" id="btn-new-appointment" onclick="window.location='appointments.html'">+ New Appointment</button>
+      <button class="btn btn-warning" id="btn-emergency" onclick="showEmergencyAlert()">🚨 Emergency</button>
+      <button class="btn btn-info" id="btn-report" onclick="showReportModal()">📊 Generate Report</button>
+    </div>
+  </div>
+
+  <!-- Recent Patients Table -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Recent Patients</h2>
+      <input type="text" id="search-patients" placeholder="Search patients..." oninput="filterTable()" />
+    </div>
+    <table id="patients-table" class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th><th>Name</th><th>Age</th><th>Department</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="patients-tbody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- Report Modal -->
+<div id="report-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="report-title">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="report-title">Generate Report</h2>
+      <span class="close-btn" id="close-report-modal" onclick="closeModal('report-modal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <label>Report Type:
+        <select id="report-type">
+          <option value="">-- Select --</option>
+          <option value="daily">Daily Summary</option>
+          <option value="weekly">Weekly Summary</option>
+          <option value="monthly">Monthly Report</option>
+          <option value="department">By Department</option>
+        </select>
+      </label>
+      <label>Date Range:
+        <input type="date" id="report-from" /> to <input type="date" id="report-to" />
+      </label>
+      <label>
+        <input type="checkbox" id="include-emergency" /> Include Emergency Cases
+      </label>
+      <label>
+        <input type="checkbox" id="include-discharged" /> Include Discharged Patients
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="generate-report-btn" onclick="generateReport()">Generate</button>
+      <button class="btn btn-secondary" onclick="closeModal('report-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Emergency Modal -->
+<div id="emergency-modal" class="modal" role="dialog">
+  <div class="modal-content modal-danger">
+    <div class="modal-header">
+      <h2>🚨 Emergency Alert</h2>
+      <span class="close-btn" id="close-emergency-modal" onclick="closeModal('emergency-modal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <p>Select emergency type:</p>
+      <label><input type="radio" name="emergency-type" id="emergency-cardiac" value="cardiac" /> Cardiac Arrest</label>
+      <label><input type="radio" name="emergency-type" id="emergency-trauma" value="trauma" /> Trauma</label>
+      <label><input type="radio" name="emergency-type" id="emergency-stroke" value="stroke" /> Stroke</label>
+      <label><input type="radio" name="emergency-type" id="emergency-other" value="other" /> Other</label>
+      <textarea id="emergency-notes" placeholder="Additional notes..." rows="3"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="dispatch-emergency-btn" onclick="dispatchEmergency()">Dispatch Team</button>
+      <button class="btn btn-secondary" onclick="closeModal('emergency-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" style="display:none;"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script>
+  loadDashboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Doctors - HMS</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">🏥 HMS - Hospital Management</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="patients.html">Patients</a></li>
+    <li><a href="appointments.html">Appointments</a></li>
+    <li><a href="doctors.html" class="active">Doctors</a></li>
+    <li><a href="elements.html">UI Elements</a></li>
+  </ul>
+  <div class="nav-user">
+    <span>Admin</span>
+    <button id="logout-btn" onclick="handleLogout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Doctors</h1>
+    <button class="btn btn-primary" id="btn-add-doctor" onclick="openModal('doctor-modal')">+ Add Doctor</button>
+  </div>
+
+  <!-- Search & Filter -->
+  <div class="card" style="padding:16px; margin-bottom:16px;">
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <input type="text" id="search-doctors" placeholder="Search by name..." oninput="filterDoctors()" style="padding:8px 12px; border:1px solid #ccc; border-radius:4px; width:220px;"/>
+      <select id="filter-specialty" onchange="filterDoctors()" style="padding:8px; border:1px solid #ccc; border-radius:4px;">
+        <option value="">All Specialties</option>
+        <option>Cardiology</option><option>Neurology</option>
+        <option>Orthopedics</option><option>Pediatrics</option>
+        <option>Oncology</option><option>Radiology</option>
+      </select>
+      <select id="filter-availability" onchange="filterDoctors()" style="padding:8px; border:1px solid #ccc; border-radius:4px;">
+        <option value="">All Availability</option>
+        <option value="true">Available</option>
+        <option value="false">Unavailable</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="doctors-grid" style="display:grid; grid-template-columns: repeat(3,1fr); gap:16px;"></div>
+</div>
+
+<!-- Add Doctor Modal -->
+<div id="doctor-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="doctor-modal-title">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="doctor-modal-title">Add Doctor</h2>
+      <span class="close-btn" id="close-doctor-modal" onclick="closeModal('doctor-modal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form id="doctor-form" onsubmit="addDoctor(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="d-name">Full Name *</label>
+            <input type="text" id="d-name" required placeholder="Dr. Name"/>
+          </div>
+          <div class="form-group">
+            <label for="d-specialty">Specialty</label>
+            <select id="d-specialty">
+              <option value="">-- Select --</option>
+              <option>Cardiology</option><option>Neurology</option>
+              <option>Orthopedics</option><option>Pediatrics</option>
+              <option>Oncology</option><option>Radiology</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="d-email">Email</label>
+            <input type="email" id="d-email" placeholder="doctor@hospital.com"/>
+          </div>
+          <div class="form-group">
+            <label for="d-phone">Phone</label>
+            <input type="tel" id="d-phone" placeholder="555-0000"/>
+          </div>
+          <div class="form-group">
+            <label for="d-experience">Experience (years)</label>
+            <input type="number" id="d-experience" min="0" max="60" placeholder="Years"/>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="d-available" checked/> Available
+            </label>
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end;">
+          <button type="submit" class="btn btn-primary" id="save-doctor-btn">Save</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('doctor-modal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" style="display:none;"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script>
+const doctors = [
+  { id:1, name:'Dr. Adams', specialty:'Cardiology', email:'adams@hms.com', phone:'555-1001', experience:15, available:true },
+  { id:2, name:'Dr. Brown', specialty:'Neurology', email:'brown@hms.com', phone:'555-1002', experience:10, available:true },
+  { id:3, name:'Dr. Clark', specialty:'Orthopedics', email:'clark@hms.com', phone:'555-1003', experience:8, available:false },
+  { id:4, name:'Dr. Davis', specialty:'Pediatrics', email:'davis@hms.com', phone:'555-1004', experience:12, available:true },
+  { id:5, name:'Dr. Evans', specialty:'Oncology', email:'evans@hms.com', phone:'555-1005', experience:20, available:true },
+  { id:6, name:'Dr. Foster', specialty:'Radiology', email:'foster@hms.com', phone:'555-1006', experience:7, available:false },
+];
+let nextDoctorId = 7;
+
+function renderDoctors(list) {
+  document.getElementById('doctors-grid').innerHTML = list.map(d => `
+    <div class="card" id="doctor-card-${d.id}" style="padding:20px;">
+      <div style="font-size:3rem; text-align:center;">👨‍⚕️</div>
+      <h3 style="text-align:center; color:#1a3c5e;">${d.name}</h3>
+      <p style="text-align:center; color:#666;">${d.specialty}</p>
+      <hr style="margin:10px 0;"/>
+      <p>📧 ${d.email}</p>
+      <p>📞 ${d.phone}</p>
+      <p>🏅 ${d.experience} years experience</p>
+      <p style="margin-top:8px;">${d.available
+        ? '<span class="badge badge-success">Available</span>'
+        : '<span class="badge badge-danger">Unavailable</span>'}</p>
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button class="btn btn-sm btn-info" id="view-doctor-${d.id}" onclick="alert('Doctor: ${d.name}\\nSpecialty: ${d.specialty}\\nExperience: ${d.experience} yrs')">View</button>
+        <button class="btn btn-sm btn-danger" id="remove-doctor-${d.id}" onclick="removeDoctor(${d.id})">Remove</button>
+      </div>
+    </div>`).join('');
+}
+
+function filterDoctors() {
+  const q = document.getElementById('search-doctors').value.toLowerCase();
+  const spec = document.getElementById('filter-specialty').value;
+  const avail = document.getElementById('filter-availability').value;
+  renderDoctors(doctors.filter(d =>
+    (!q || d.name.toLowerCase().includes(q)) &&
+    (!spec || d.specialty === spec) &&
+    (avail === '' || String(d.available) === avail)
+  ));
+}
+
+function addDoctor(e) {
+  e.preventDefault();
+  const d = {
+    id: nextDoctorId++,
+    name: document.getElementById('d-name').value,
+    specialty: document.getElementById('d-specialty').value,
+    email: document.getElementById('d-email').value,
+    phone: document.getElementById('d-phone').value,
+    experience: parseInt(document.getElementById('d-experience').value) || 0,
+    available: document.getElementById('d-available').checked
+  };
+  doctors.push(d);
+  closeModal('doctor-modal');
+  showToast('✅ Doctor added!');
+  filterDoctors();
+}
+
+function removeDoctor(id) {
+  if (!confirm('Remove this doctor?')) return;
+  const idx = doctors.findIndex(d => d.id === id);
+  if (idx > -1) doctors.splice(idx, 1);
+  showToast('🗑️ Doctor removed');
+  filterDoctors();
+}
+
+renderDoctors(doctors);
+</script>
+</body>
+</html>

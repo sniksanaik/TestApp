@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>iFrame Content</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; padding: 20px; background: #f9f9f9; }
+    h3 { color: #1a3c5e; margin-bottom: 16px; }
+    .form-group { margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+    label { font-weight: 600; font-size: 0.9rem; }
+    input, select, textarea { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem; }
+    button { padding: 8px 18px; background: #2d6a9f; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #1a3c5e; }
+    #iframe-result { margin-top: 12px; padding: 10px; background: #d4edda; border-radius: 4px; display: none; color: #155724; }
+  </style>
+</head>
+<body>
+  <h3>📋 iFrame - Lab Request Form</h3>
+  <p style="color:#666; margin-bottom:16px; font-size:0.85rem;">
+    Selenium tip: <code>driver.switchTo().frame("iframe-form")</code>
+  </p>
+
+  <div class="form-group">
+    <label for="iframe-patient">Patient Name</label>
+    <input type="text" id="iframe-patient" placeholder="Enter patient name"/>
+  </div>
+
+  <div class="form-group">
+    <label for="iframe-test">Test Type</label>
+    <select id="iframe-test">
+      <option value="">-- Select Test --</option>
+      <option value="blood">Blood Test</option>
+      <option value="urine">Urine Test</option>
+      <option value="xray">X-Ray</option>
+      <option value="mri">MRI Scan</option>
+      <option value="ecg">ECG</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="iframe-priority">Priority</label>
+    <div style="display:flex; gap:16px; margin-top:4px;">
+      <label><input type="radio" name="iframe-priority" id="iframe-priority-normal" value="normal" checked/> Normal</label>
+      <label><input type="radio" name="iframe-priority" id="iframe-priority-urgent" value="urgent"/> Urgent</label>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="iframe-notes">Notes</label>
+    <textarea id="iframe-notes" rows="2" placeholder="Additional notes..."></textarea>
+  </div>
+
+  <button id="iframe-submit-btn" onclick="submitIframe()">Submit Lab Request</button>
+
+  <div id="iframe-result"></div>
+
+  <script>
+    function submitIframe() {
+      const patient = document.getElementById('iframe-patient').value;
+      const test = document.getElementById('iframe-test').value;
+      if (!patient || !test) { alert('Please fill patient name and test type'); return; }
+      const result = document.getElementById('iframe-result');
+      result.style.display = 'block';
+      result.textContent = `✅ Lab request submitted! Patient: ${patient} | Test: ${test}`;
+    }
+  </script>
+</body>
+</html>

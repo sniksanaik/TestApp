@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>UI Elements - HMS</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">🏥 HMS - Hospital Management</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="patients.html">Patients</a></li>
+    <li><a href="appointments.html">Appointments</a></li>
+    <li><a href="doctors.html">Doctors</a></li>
+    <li><a href="elements.html" class="active">UI Elements</a></li>
+  </ul>
+  <div class="nav-user">
+    <span>Admin</span>
+    <button id="logout-btn" onclick="handleLogout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>🧪 Selenium Practice - UI Elements</h1>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-forms" onclick="switchTab('forms')">Forms</button>
+    <button class="tab-btn" id="tab-alerts" onclick="switchTab('alerts')">Alerts &amp; Popups</button>
+    <button class="tab-btn" id="tab-iframe" onclick="switchTab('iframe')">iFrame</button>
+    <button class="tab-btn" id="tab-tables" onclick="switchTab('tables')">Tables</button>
+    <button class="tab-btn" id="tab-waits" onclick="switchTab('waits')">Waits &amp; Dynamic</button>
+    <button class="tab-btn" id="tab-misc" onclick="switchTab('misc')">Misc Elements</button>
+  </div>
+
+  <!-- TAB: FORMS -->
+  <div class="tab-content active" id="tab-content-forms">
+    <div class="card">
+      <h2 style="margin-bottom:16px; color:#1a3c5e;">All Form Field Types</h2>
+      <form id="practice-form" onsubmit="submitPracticeForm(event)" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="f-text">Text Input</label>
+            <input type="text" id="f-text" name="textInput" placeholder="Type something..."/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-number">Number Input</label>
+            <input type="number" id="f-number" name="numberInput" min="1" max="100" placeholder="1-100"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-email">Email Input</label>
+            <input type="email" id="f-email" name="emailInput" placeholder="user@example.com"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-password">Password Input</label>
+            <input type="password" id="f-password" name="passwordInput" placeholder="Password"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-date">Date Picker</label>
+            <input type="date" id="f-date" name="dateInput"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-time">Time Picker</label>
+            <input type="time" id="f-time" name="timeInput"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-datetime">Date &amp; Time</label>
+            <input type="datetime-local" id="f-datetime" name="datetimeInput"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-tel">Phone / Tel</label>
+            <input type="tel" id="f-tel" name="telInput" placeholder="555-0000"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-url">URL Input</label>
+            <input type="url" id="f-url" name="urlInput" placeholder="https://example.com"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-search">Search Input</label>
+            <input type="search" id="f-search" name="searchInput" placeholder="Search..."/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-range">Range Slider: <span id="range-val">50</span></label>
+            <input type="range" id="f-range" name="rangeInput" min="0" max="100" value="50"
+              oninput="document.getElementById('range-val').textContent=this.value"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-color">Color Picker</label>
+            <input type="color" id="f-color" name="colorInput" value="#1a3c5e"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-file">File Upload</label>
+            <input type="file" id="f-file" name="fileInput" accept=".pdf,.jpg,.png"/>
+          </div>
+
+          <div class="form-group">
+            <label for="f-select">Dropdown (Select)</label>
+            <select id="f-select" name="selectInput">
+              <option value="">-- Choose --</option>
+              <option value="cardiology">Cardiology</option>
+              <option value="neurology">Neurology</option>
+              <option value="orthopedics">Orthopedics</option>
+              <option value="pediatrics">Pediatrics</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="f-multiselect">Multi-Select</label>
+            <select id="f-multiselect" name="multiSelect" multiple size="4">
+              <option value="mon">Monday</option>
+              <option value="tue">Tuesday</option>
+              <option value="wed">Wednesday</option>
+              <option value="thu">Thursday</option>
+              <option value="fri">Friday</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Radio Buttons - Priority</label>
+            <div class="radio-group">
+              <label><input type="radio" name="priority" id="priority-low" value="low"/> Low</label>
+              <label><input type="radio" name="priority" id="priority-medium" value="medium" checked/> Medium</label>
+              <label><input type="radio" name="priority" id="priority-high" value="high"/> High</label>
+              <label><input type="radio" name="priority" id="priority-critical" value="critical"/> Critical</label>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Checkboxes - Services</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" id="chk-xray" name="services" value="xray"/> X-Ray</label>
+              <label><input type="checkbox" id="chk-mri" name="services" value="mri"/> MRI</label>
+              <label><input type="checkbox" id="chk-blood" name="services" value="blood" checked/> Blood Test</label>
+              <label><input type="checkbox" id="chk-ecg" name="services" value="ecg"/> ECG</label>
+              <label><input type="checkbox" id="chk-ultrasound" name="services" value="ultrasound"/> Ultrasound</label>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="f-textarea">Textarea</label>
+            <textarea id="f-textarea" name="textareaInput" rows="4" placeholder="Enter detailed notes here..."></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="f-datalist">Datalist (Autocomplete)</label>
+            <input type="text" id="f-datalist" name="datalistInput" list="doctor-list" placeholder="Start typing doctor name..."/>
+            <datalist id="doctor-list">
+              <option value="Dr. Adams"/>
+              <option value="Dr. Brown"/>
+              <option value="Dr. Clark"/>
+              <option value="Dr. Davis"/>
+              <option value="Dr. Evans"/>
+            </datalist>
+          </div>
+
+        </div>
+
+        <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary" id="submit-practice-form">Submit Form</button>
+          <button type="reset" class="btn btn-warning" id="reset-practice-form">Reset</button>
+          <button type="button" class="btn btn-secondary" id="disable-btn" onclick="toggleDisabled()">Disable Submit</button>
+        </div>
+      </form>
+      <div id="form-result" style="margin-top:16px; padding:12px; background:#f0f4f8; border-radius:6px; display:none;"></div>
+    </div>
+  </div>
+
+  <!-- TAB: ALERTS & POPUPS -->
+  <div class="tab-content" id="tab-content-alerts">
+    <div class="card">
+      <h2 style="margin-bottom:16px; color:#1a3c5e;">Alerts, Confirms &amp; Prompts</h2>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px;">
+        <button class="btn btn-warning" id="btn-js-alert" onclick="alert('This is a JS Alert!\nUsed in Selenium: driver.switchTo().alert().accept()')">JS Alert</button>
+        <button class="btn btn-info" id="btn-js-confirm" onclick="handleConfirm()">JS Confirm</button>
+        <button class="btn btn-primary" id="btn-js-prompt" onclick="handlePrompt()">JS Prompt</button>
+      </div>
+
+      <h2 style="margin-bottom:16px; color:#1a3c5e;">Custom Modal Popups</h2>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px;">
+        <button class="btn btn-primary" id="btn-info-modal" onclick="openModal('info-modal')">Info Modal</button>
+        <button class="btn btn-success" id="btn-success-modal" onclick="openModal('success-modal')">Success Modal</button>
+        <button class="btn btn-danger" id="btn-danger-modal" onclick="openModal('danger-modal')">Danger Modal</button>
+        <button class="btn btn-warning" id="btn-nested-modal" onclick="openModal('nested-modal')">Nested Modal</button>
+      </div>
+
+      <h2 style="margin-bottom:16px; color:#1a3c5e;">Toast / Notification</h2>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-success" id="btn-toast-success" onclick="showToast('✅ Operation successful!')">Success Toast</button>
+        <button class="btn btn-danger" id="btn-toast-error" onclick="showToast('❌ An error occurred!')">Error Toast</button>
+        <button class="btn btn-info" id="btn-toast-info" onclick="showToast('ℹ️ New appointment scheduled')">Info Toast</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: IFRAME -->
+  <div class="tab-content" id="tab-content-iframe">
+    <div class="card">
+      <h2 style="margin-bottom:16px; color:#1a3c5e;">iFrame Practice</h2>
+      <p style="margin-bottom:12px; color:#666;">In Selenium: <code>driver.switchTo().frame("iframe-form")</code> then interact, then <code>driver.switchTo().defaultContent()</code></p>
+      <div class="iframe-container">
+        <iframe id="iframe-form" name="iframe-form" src="iframe-content.html" height="420" title="iFrame Practice Form"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: TABLES -->
+  <div class="tab-content" id="tab-content-tables">
+    <div class="card">
+      <h2 style="margin-bottom:16px; color:#1a3c5e;">Sortable &amp; Paginated Table</h2>
+      <div style="display:flex; gap:12px; margin-bottom:12px; align-items:center;">
+        <input type="text" id="table-search" placeholder="Search table..." oninput="filterTableData()"
+          style="padding:8px 12px; border:1px solid #ccc; border-radius:4px; width:220px;"/>
+        <select id="table-rows-per-page" onchange="renderTablePage(1)" style="padding:8px; border:1px solid #ccc; border-radius:4px;">
+          <option value="5">5 per page</option>
+          <option value="10" selected>10 per page</option>
+          <option value="20">20 per page</option>
+        </select>
+      </div>
+      <table class="data-table" id="sortable-table">
+        <thead>
+          <tr>
+            <th onclick="sortTable(0)" style="cursor:pointer;">ID ↕</th>
+            <th onclick="sortTable(1)" style="cursor:pointer;">Patient ↕</th>
+            <th onclick="sortTable(2)" style="cursor:pointer;">Age ↕</th>
+            <th onclick="sortTable(3)" style="cursor:pointer;">Department ↕</th>
+            <th onclick="sortTable(4)" style="cursor:pointer;">Status ↕</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="sortable-tbody"></tbody>
+      </table>
+      <div id="pagination" style="margin-top:12px; display:flex; gap:8px; align-items:center;"></div>
+    </div>
+  </div>
+
+  <!-- TAB: WAITS & DYNAMIC -->
+  <div class="tab-content" id="tab-content-waits">
+    <div class="card">
+      <h2 style="margin-bottom:16px; color:#1a3c5e;">Dynamic Elements (Explicit Wait Practice)</h2>
+
+      <div style="margin-bottom:20px;">
+        <h3 style="margin-bottom:8px;">Delayed Element Appearance</h3>
+        <button class="btn btn-primary" id="btn-show-delayed" onclick="showDelayedElement()">Load Patient Data (3s delay)</button>
+        <div id="delayed-element" style="display:none; margin-top:12px; padding:12px; background:#d4edda; border-radius:6px; color:#155724;">
+          ✅ Patient data loaded! ID: P-00123 | Name: John Doe | Status: Active
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <h3 style="margin-bottom:8px;">Progress Bar</h3>
+        <button class="btn btn-info" id="btn-start-progress" onclick="startProgress()">Start Upload</button>
+        <div style="margin-top:10px;">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+          </div>
+          <span id="progress-label" style="font-size:0.85rem; color:#666;">0%</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <h3 style="margin-bottom:8px;">Element Visibility Toggle</h3>
+        <button class="btn btn-warning" id="btn-toggle-section" onclick="toggleSection()">Toggle Patient Notes</button>
+        <div id="toggle-section" style="display:none; margin-top:12px; padding:12px; background:#fff3cd; border-radius:6px;">
+          Patient has a known allergy to Penicillin. Handle with care.
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <h3 style="margin-bottom:8px;">Spinner / Loading State</h3>
+        <button class="btn btn-primary" id="btn-fetch-data" onclick="simulateFetch()">Fetch Records</button>
+        <div id="spinner" style="display:none; margin-top:10px; color:#2d6a9f;">⏳ Loading records...</div>
+        <div id="fetch-result" style="display:none; margin-top:10px; padding:12px; background:#d1ecf1; border-radius:6px; color:#0c5460;">
+          📋 Fetched 42 records successfully.
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:8px;">Countdown Timer</h3>
+        <button class="btn btn-success" id="btn-start-timer" onclick="startTimer()">Start Session Timer</button>
+        <span id="timer-display" style="margin-left:12px; font-size:1.2rem; font-weight:bold; color:#1a3c5e;">--:--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: MISC -->
+  <div class="tab-content" id="tab-content-misc">
+    <div class="card">
+
+      <h2 style="margin-bottom:16px; color:#1a3c5e;">Tooltips</h2>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:24px;">
+        <div class="tooltip-wrap">
+          <button class="btn btn-info" id="tooltip-btn-1">Hover Me</button>
+          <span class="tooltip-text">This is a tooltip! Selenium: Actions.moveToElement()</span>
+        </div>
+        <div class="tooltip-wrap">
+          <button class="btn btn-success" id="tooltip-btn-2">Patient Info</button>
+          <span class="tooltip-text">Click to view full patient record</span>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:16px; color:#1a3c5e;">Accordion</h2>
+      <div style="margin-bottom:24px;">
+        <div class="accordion-item">
+          <div class="accordion-header" id="acc-header-1" onclick="toggleAccordion(1)">
+            <span>Cardiology Department</span><span>▼</span>
+          </div>
+          <div class="accordion-body" id="acc-body-1">
+            Cardiology handles heart-related conditions. Doctors: Dr. Adams, Dr. Brown.
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" id="acc-header-2" onclick="toggleAccordion(2)">
+            <span>Neurology Department</span><span>▼</span>
+          </div>
+          <div class="accordion-body" id="acc-body-2">
+            Neurology handles brain and nervous system conditions. Doctors: Dr. Clark.
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" id="acc-header-3" onclick="toggleAccordion(3)">
+            <span>Emergency Department</span><span>▼</span>
+          </div>
+          <div class="accordion-body" id="acc-body-3">
+            24/7 emergency services. Always staffed with on-call doctors.
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:16px; color:#1a3c5e;">Drag &amp; Drop Zone</h2>
+      <div class="drop-zone" id="drop-zone"
+        ondragover="event.preventDefault(); this.classList.add('dragover')"
+        ondragleave="this.classList.remove('dragover')"
+        ondrop="handleDrop(event)">
+        <p id="drop-text">📂 Drag &amp; drop patient files here</p>
+      </div>
+      <div style="margin-top:8px;">
+        <span draggable="true" id="draggable-item"
+          ondragstart="event.dataTransfer.setData('text','Patient_Report.pdf')"
+          style="display:inline-block; padding:8px 14px; background:#2d6a9f; color:white; border-radius:4px; cursor:grab;">
+          📄 Patient_Report.pdf
+        </span>
+      </div>
+
+      <h2 style="margin-top:24px; margin-bottom:16px; color:#1a3c5e;">Disabled &amp; Read-Only Fields</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="f-disabled">Disabled Input</label>
+          <input type="text" id="f-disabled" value="Cannot edit this" disabled/>
+        </div>
+        <div class="form-group">
+          <label for="f-readonly">Read-Only Input</label>
+          <input type="text" id="f-readonly" value="Read only value" readonly/>
+        </div>
+        <div class="form-group">
+          <label for="f-disabled-select">Disabled Select</label>
+          <select id="f-disabled-select" disabled>
+            <option>Disabled Option</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="chk-disabled" disabled checked/> Disabled Checkbox (checked)
+          </label>
+        </div>
+      </div>
+
+      <h2 style="margin-top:24px; margin-bottom:16px; color:#1a3c5e;">Links &amp; Navigation</h2>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="index.html" id="link-home">Go to Home</a>
+        <a href="patients.html" id="link-patients" target="_blank">Open Patients (new tab)</a>
+        <a href="#" id="link-broken" onclick="event.preventDefault(); showToast('⚠️ This link is intentionally broken')">Broken Link</a>
+        <a href="javascript:void(0)" id="link-js" onclick="showToast('JS link clicked!')">JS Link</a>
+      </div>
+
+      <h2 style="margin-top:24px; margin-bottom:16px; color:#1a3c5e;">Scroll &amp; Fixed Elements</h2>
+      <div id="scroll-box" style="height:150px; overflow-y:scroll; border:1px solid #ccc; padding:12px; border-radius:4px;">
+        <p>Line 1 - Patient: Alice</p><p>Line 2 - Patient: Bob</p><p>Line 3 - Patient: Carol</p>
+        <p>Line 4 - Patient: Dave</p><p>Line 5 - Patient: Eve</p><p>Line 6 - Patient: Frank</p>
+        <p>Line 7 - Patient: Grace</p><p>Line 8 - Patient: Hank</p><p>Line 9 - Patient: Iris</p>
+        <p id="scroll-target">Line 10 - Patient: Jack (scroll target)</p>
+      </div>
+      <button class="btn btn-sm btn-info" style="margin-top:8px;" id="btn-scroll-to"
+        onclick="document.getElementById('scroll-target').scrollIntoView({behavior:'smooth'})">
+        Scroll to Line 10
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- Info Modal -->
+<div id="info-modal" class="modal" role="dialog">
+  <div class="modal-content" style="max-width:400px;">
+    <div class="modal-header"><h2>ℹ️ Information</h2><span class="close-btn" id="close-info-modal" onclick="closeModal('info-modal')">&times;</span></div>
+    <div class="modal-body"><p>This is an informational modal. In Selenium, locate it by ID: <strong>info-modal</strong>.</p></div>
+    <div class="modal-footer"><button class="btn btn-primary" id="info-modal-ok" onclick="closeModal('info-modal')">OK</button></div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div id="success-modal" class="modal" role="dialog">
+  <div class="modal-content" style="max-width:400px;">
+    <div class="modal-header" style="background:#27ae60;"><h2>✅ Success</h2><span class="close-btn" id="close-success-modal" onclick="closeModal('success-modal')">&times;</span></div>
+    <div class="modal-body"><p>Patient record saved successfully!</p></div>
+    <div class="modal-footer"><button class="btn btn-success" id="success-modal-ok" onclick="closeModal('success-modal')">Great!</button></div>
+  </div>
+</div>
+
+<!-- Danger Modal -->
+<div id="danger-modal" class="modal" role="dialog">
+  <div class="modal-content" style="max-width:400px;">
+    <div class="modal-header" style="background:#e74c3c;"><h2>⚠️ Warning</h2><span class="close-btn" id="close-danger-modal" onclick="closeModal('danger-modal')">&times;</span></div>
+    <div class="modal-body"><p>This action will permanently delete the record. Are you sure?</p></div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="danger-modal-confirm" onclick="closeModal('danger-modal'); showToast('Deleted!')">Yes, Delete</button>
+      <button class="btn btn-secondary" id="danger-modal-cancel" onclick="closeModal('danger-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nested Modal -->
+<div id="nested-modal" class="modal" role="dialog">
+  <div class="modal-content" style="max-width:450px;">
+    <div class="modal-header"><h2>Step 1 of 2</h2><span class="close-btn" id="close-nested-modal" onclick="closeModal('nested-modal')">&times;</span></div>
+    <div class="modal-body">
+      <p>Select a department to proceed:</p>
+      <select id="nested-dept" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;">
+        <option value="">-- Select --</option>
+        <option>Cardiology</option><option>Neurology</option><option>Emergency</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="nested-next-btn" onclick="openNestedStep2()">Next →</button>
+      <button class="btn btn-secondary" onclick="closeModal('nested-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="nested-modal-2" class="modal" role="dialog">
+  <div class="modal-content" style="max-width:450px;">
+    <div class="modal-header"><h2>Step 2 of 2</h2><span class="close-btn" id="close-nested-modal-2" onclick="closeModal('nested-modal-2')">&times;</span></div>
+    <div class="modal-body">
+      <p>Confirm assignment to: <strong id="nested-dept-confirm"></strong></p>
+      <label><input type="checkbox" id="nested-confirm-chk"/> I confirm this assignment</label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-success" id="nested-finish-btn" onclick="finishNested()">Finish</button>
+      <button class="btn btn-secondary" onclick="closeModal('nested-modal-2')">Back</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" style="display:none;"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/elements.js"></script>
+</body>
+</html>

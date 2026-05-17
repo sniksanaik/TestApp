@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Appointments - HMS</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">🏥 HMS - Hospital Management</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="patients.html">Patients</a></li>
+    <li><a href="appointments.html" class="active">Appointments</a></li>
+    <li><a href="doctors.html">Doctors</a></li>
+    <li><a href="elements.html">UI Elements</a></li>
+  </ul>
+  <div class="nav-user">
+    <span>Admin</span>
+    <button id="logout-btn" onclick="handleLogout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Appointments</h1>
+    <button class="btn btn-primary" id="btn-add-appointment" onclick="openAddAppointment()">+ New Appointment</button>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="card" style="padding:16px;">
+    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+      <div class="form-group">
+        <label for="filter-dept">Department</label>
+        <select id="filter-dept" onchange="filterAppointments()">
+          <option value="">All Departments</option>
+          <option>Cardiology</option><option>Neurology</option>
+          <option>Orthopedics</option><option>Pediatrics</option>
+          <option>Oncology</option><option>Emergency</option><option>General</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filter-status">Status</label>
+        <select id="filter-status" onchange="filterAppointments()">
+          <option value="">All Status</option>
+          <option>Scheduled</option><option>Completed</option><option>Cancelled</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filter-date">Date</label>
+        <input type="date" id="filter-date" onchange="filterAppointments()"/>
+      </div>
+      <div class="form-group">
+        <label for="search-appointments">Search</label>
+        <input type="text" id="search-appointments" placeholder="Patient or doctor..." oninput="filterAppointments()"/>
+      </div>
+      <button class="btn btn-secondary" onclick="clearFilters()">Clear Filters</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <table class="data-table" id="appointments-table">
+      <thead>
+        <tr>
+          <th>ID</th><th>Patient</th><th>Doctor</th><th>Department</th>
+          <th>Date</th><th>Time</th><th>Type</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="appointments-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add/Edit Appointment Modal -->
+<div id="appointment-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="appt-modal-title">
+  <div class="modal-content" style="max-width:650px;">
+    <div class="modal-header">
+      <h2 id="appt-modal-title">New Appointment</h2>
+      <span class="close-btn" id="close-appt-modal" onclick="closeModal('appointment-modal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form id="appointment-form" onsubmit="submitAppointment(event)" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="a-patient">Patient Name *</label>
+            <input type="text" id="a-patient" placeholder="Patient name" required/>
+          </div>
+
+          <div class="form-group">
+            <label for="a-doctor">Doctor</label>
+            <select id="a-doctor">
+              <option value="">-- Select Doctor --</option>
+              <option>Dr. Adams</option>
+              <option>Dr. Brown</option>
+              <option>Dr. Clark</option>
+              <option>Dr. Davis</option>
+              <option>Dr. Evans</option>
+              <option>Dr. Foster</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="a-dept">Department</label>
+            <select id="a-dept">
+              <option value="">-- Select --</option>
+              <option>Cardiology</option><option>Neurology</option>
+              <option>Orthopedics</option><option>Pediatrics</option>
+              <option>Oncology</option><option>Emergency</option><option>General</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="a-status">Status</label>
+            <select id="a-status">
+              <option value="Scheduled">Scheduled</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="a-date">Date *</label>
+            <input type="date" id="a-date" required/>
+          </div>
+
+          <div class="form-group">
+            <label for="a-time">Time *</label>
+            <input type="time" id="a-time" required/>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Appointment Type</label>
+            <div class="radio-group" id="appt-type-group">
+              <label><input type="radio" name="appt-type" id="type-consultation" value="Consultation" checked/> Consultation</label>
+              <label><input type="radio" name="appt-type" id="type-followup" value="Follow-up"/> Follow-up</label>
+              <label><input type="radio" name="appt-type" id="type-emergency" value="Emergency"/> Emergency</label>
+              <label><input type="radio" name="appt-type" id="type-surgery" value="Surgery"/> Surgery</label>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="a-notes">Notes</label>
+            <textarea id="a-notes" rows="3" placeholder="Appointment notes..."></textarea>
+          </div>
+
+        </div>
+        <input type="hidden" id="a-id" value=""/>
+        <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end;">
+          <button type="submit" class="btn btn-primary" id="save-appt-btn">Save</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('appointment-modal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" style="display:none;"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/appointments.js"></script>
+</body>
+</html>
